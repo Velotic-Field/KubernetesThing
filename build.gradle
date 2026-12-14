@@ -15,26 +15,28 @@ apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'java'
 apply plugin: 'wrapper'
-defaultTasks 'clean', 'build-extension'
+defaultTasks 'clean', 'packageExtension'
 
 buildscript {
     repositories {
-        jcenter()
         mavenCentral()
     }
     dependencies {
         classpath 'org.apache.httpcomponents:httpmime:4.5.2'
         classpath 'org.codehaus.groovy.modules.http-builder:http-builder:0.7.1'
-        classpath 'com.github.jengelman.gradle.plugins:shadow:4.0.3'
     }
 }
 
 project.sourceCompatibility = 1.8
 project.targetCompatibility = 1.8
 
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
 // set the properties accordingly
 project.ext {
-    incrementVersionNumber = true
+    incrementVersionNumber = project.findProperty('incrementVersionNumber')?.toString()?.toBoolean() ?: false
     extensionJar = "Kube_Extensions.jar"
     baseDir = projectDir
     common = 'common'
@@ -54,7 +56,6 @@ project.ext {
 
 repositories {
     mavenCentral()
-    jcenter()
 
     flatDir {
         dirs project.ext.thingworxSdkDir
@@ -177,15 +178,17 @@ def addDependenciesInMetadata() {
                 [type: "JAR", file: f.getName()]
         )
     }
-    PrintWriter pw = new PrintWriter(new File(file))
+    PrintWriter pw = new PrintWriter(new File(file), 'UTF-8')
     pw.write(XmlUtil.serialize(xml))
     pw.close()
 }
 
 task prepPackage(dependsOn: jar) {
-    if (project.ext.incrementVersionNumber)
-        increaseVersionNumber()
     doLast {
+        if (project.ext.incrementVersionNumber) {
+            increaseVersionNumber()
+        }
+
         delete project.ext.zipDir
         delete "${buildDir}/zip/"
 
@@ -239,7 +242,7 @@ def increaseVersionNumber() {
     println 'Updated to version ' + String.join('.', versionComponents)
     println xml.ExtensionPackages.ExtensionPackage.@packageVersion[0]
 
-    PrintWriter pw = new PrintWriter(new File(file))
+    PrintWriter pw = new PrintWriter(new File(file), 'UTF-8')
     pw.write(XmlUtil.serialize(xml))
     pw.close()
 }

@@ -31,3 +31,5 @@ local.log
 /NOTICE.txt
 /.gradle
 /target
+/build/
+/.gradle/

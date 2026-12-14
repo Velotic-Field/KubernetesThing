@@ -24,8 +24,6 @@ import io.kubernetes.client.apis.CoreV1Api;
 import io.kubernetes.client.apis.ExtensionsV1beta1Api;
 import io.kubernetes.client.models.*;
 import io.kubernetes.client.util.Yaml;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.util.FileCopyUtils;
@@ -33,7 +31,6 @@ import org.springframework.util.FileCopyUtils;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Optional;
 
 //import io.fabric8.kubernetes.client.Config;
 //import io.kubernetes.client.util.Config;
@@ -85,7 +82,6 @@ public class KubeThing extends Thing {
     private static final String DEFAULT_URL = "http://127.0.0.1:8001";
     private static final String DEFAULT_NAME_SPACE = "default";
     private static final Integer TIME_OUT_VALUE = 180;
-    private static final Logger LOGGER = LoggerFactory.getLogger(KubeThing.class);
 
     private int _serverPort = 8001;
     private Boolean _useSSL = false;
@@ -127,7 +123,6 @@ public class KubeThing extends Thing {
             it = InfoTableInstanceFactory.createInfoTableFromDataShape(ds.getDataShape());
 
             //ApiClient client = Config.defaultClient();
-            //ApiClient client = Config.fromToken("https://10.0.2.4:6443","eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tNWd0d2QiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjllMWY0Yjc5LTU1ZWYtMTFlOS1hOWE5LTA4MDAyN2Q5NGUyYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.RUKpcS0wc4Mk8ow6FKoxZAJ44si4sAImAByCHfK92AuJwr8tEHSvgaP0VdrCxV8V_H024-ZsdwWk59x9U79w4WqLR8yCwB1ih1vll4o6sn9kwQSKkM29hUqQFSexZ1nIkpkeGk74_HhgCnwzzb7IEiXIeYZ5OQX0hVMeZwPJNKCSm_i0pW_vI4VyjNoqkNADNHDuKPOm3YmcxEEf_UVn_mU2aeBAOJ_nM453yyBdfFlkphn7IpM9nSREPj6kdS8TQjIsOQLHAiTWAESA2BIQcPWxaH4B-NX_EBL-a2DtRFZ2PjGSNVfLZDbaWzWmVW_Idmk9K9a5zaBfme0Ypy-SUQ" ,false);
             ApiClient client = io.kubernetes.client.util.Config.fromUrl(DEFAULT_URL, false);
             Configuration.setDefaultApiClient(client);
             CoreV1Api api = new CoreV1Api();
@@ -192,7 +187,6 @@ public class KubeThing extends Thing {
             it = InfoTableInstanceFactory.createInfoTableFromDataShape(ds.getDataShape());
 
             //ApiClient client = Config.defaultClient();
-            //ApiClient client = Config.fromToken("https://10.0.2.4:6443","eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tNWd0d2QiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjllMWY0Yjc5LTU1ZWYtMTFlOS1hOWE5LTA4MDAyN2Q5NGUyYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.RUKpcS0wc4Mk8ow6FKoxZAJ44si4sAImAByCHfK92AuJwr8tEHSvgaP0VdrCxV8V_H024-ZsdwWk59x9U79w4WqLR8yCwB1ih1vll4o6sn9kwQSKkM29hUqQFSexZ1nIkpkeGk74_HhgCnwzzb7IEiXIeYZ5OQX0hVMeZwPJNKCSm_i0pW_vI4VyjNoqkNADNHDuKPOm3YmcxEEf_UVn_mU2aeBAOJ_nM453yyBdfFlkphn7IpM9nSREPj6kdS8TQjIsOQLHAiTWAESA2BIQcPWxaH4B-NX_EBL-a2DtRFZ2PjGSNVfLZDbaWzWmVW_Idmk9K9a5zaBfme0Ypy-SUQ" ,false);
             ApiClient client = io.kubernetes.client.util.Config.fromUrl(DEFAULT_URL, false);
             Configuration.setDefaultApiClient(client);
             CoreV1Api api = new CoreV1Api();
@@ -241,7 +235,6 @@ public class KubeThing extends Thing {
         }
 
         //ApiClient client = Config.defaultClient();
-        //ApiClient client = Config.fromToken("https://10.0.2.4:6443","eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tNWd0d2QiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjllMWY0Yjc5LTU1ZWYtMTFlOS1hOWE5LTA4MDAyN2Q5NGUyYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.RUKpcS0wc4Mk8ow6FKoxZAJ44si4sAImAByCHfK92AuJwr8tEHSvgaP0VdrCxV8V_H024-ZsdwWk59x9U79w4WqLR8yCwB1ih1vll4o6sn9kwQSKkM29hUqQFSexZ1nIkpkeGk74_HhgCnwzzb7IEiXIeYZ5OQX0hVMeZwPJNKCSm_i0pW_vI4VyjNoqkNADNHDuKPOm3YmcxEEf_UVn_mU2aeBAOJ_nM453yyBdfFlkphn7IpM9nSREPj6kdS8TQjIsOQLHAiTWAESA2BIQcPWxaH4B-NX_EBL-a2DtRFZ2PjGSNVfLZDbaWzWmVW_Idmk9K9a5zaBfme0Ypy-SUQ" ,false);
         ApiClient client = io.kubernetes.client.util.Config.fromUrl(DEFAULT_URL, false);
         Configuration.setDefaultApiClient(client);
 
@@ -254,25 +247,12 @@ public class KubeThing extends Thing {
 
         List<ExtensionsV1beta1Deployment> extensionsV1beta1DeploymentItems =
                 listNamespacedDeployment.getItems();
-        Optional<ExtensionsV1beta1Deployment> findedDeployment =
-                extensionsV1beta1DeploymentItems
-                        .stream()
-                        .filter(
-                                (ExtensionsV1beta1Deployment deployment) ->
-                                        deployment.getMetadata().getName().equals(deploymentName))
-                        .findFirst();
-        String finalNamespace = namespace;
-        findedDeployment.ifPresent(
-                (ExtensionsV1beta1Deployment deploy) -> {
-                    try {
-                        ExtensionsV1beta1DeploymentSpec newSpec = deploy.getSpec().replicas(Integer.valueOf(numberOfReplicas));
-                        ExtensionsV1beta1Deployment newDeploy = deploy.spec(newSpec);
-                        extensionV1Api.replaceNamespacedDeployment(
-                                deploymentName, finalNamespace, newDeploy, null, null);
-                    } catch (ApiException ex) {
-                        LOGGER.warn("Scale the pod failed for Deployment:" + deploymentName, ex);
-                    }
-                });
+        ExtensionsV1beta1Deployment deployment = extensionsV1beta1DeploymentItems.stream()
+                .filter(item -> item.getMetadata().getName().equals(deploymentName))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Deployment not found: " + deploymentName));
+        ExtensionsV1beta1DeploymentSpec scaledSpec = deployment.getSpec().replicas(Integer.valueOf(numberOfReplicas));
+        extensionV1Api.replaceNamespacedDeployment(deploymentName, namespace, deployment.spec(scaledSpec), null, null);
 
         return "API Request was successful";
     }
@@ -297,7 +277,6 @@ public class KubeThing extends Thing {
         }
 
         //ApiClient client = Config.defaultClient();
-        //ApiClient client = Config.fromToken("https://10.0.2.4:6443","eyJhbGciOiJSUzI1NiIsImtpZCI6IiJ9.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJkZWZhdWx0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZWNyZXQubmFtZSI6ImRlZmF1bHQtdG9rZW4tNWd0d2QiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC5uYW1lIjoiZGVmYXVsdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6IjllMWY0Yjc5LTU1ZWYtMTFlOS1hOWE5LTA4MDAyN2Q5NGUyYSIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpkZWZhdWx0OmRlZmF1bHQifQ.RUKpcS0wc4Mk8ow6FKoxZAJ44si4sAImAByCHfK92AuJwr8tEHSvgaP0VdrCxV8V_H024-ZsdwWk59x9U79w4WqLR8yCwB1ih1vll4o6sn9kwQSKkM29hUqQFSexZ1nIkpkeGk74_HhgCnwzzb7IEiXIeYZ5OQX0hVMeZwPJNKCSm_i0pW_vI4VyjNoqkNADNHDuKPOm3YmcxEEf_UVn_mU2aeBAOJ_nM453yyBdfFlkphn7IpM9nSREPj6kdS8TQjIsOQLHAiTWAESA2BIQcPWxaH4B-NX_EBL-a2DtRFZ2PjGSNVfLZDbaWzWmVW_Idmk9K9a5zaBfme0Ypy-SUQ" ,false);
         ApiClient client = io.kubernetes.client.util.Config.fromUrl(DEFAULT_URL, false);
         Configuration.setDefaultApiClient(client);
 
@@ -310,35 +289,25 @@ public class KubeThing extends Thing {
 
         List<ExtensionsV1beta1Deployment> extensionsV1beta1DeploymentItems =
                 listNamespacedDeployment.getItems();
-        Optional<ExtensionsV1beta1Deployment> foundDeployment =
-                extensionsV1beta1DeploymentItems
-                        .stream()
-                        .filter(
-                                (ExtensionsV1beta1Deployment deployment) ->
-                                        deployment.getMetadata().getName().equals(deploymentName))
-                        .findFirst();
-        String finalNamespace = namespace;
-        Long gracePeriod = 30L;
-        foundDeployment.ifPresent(
-                (ExtensionsV1beta1Deployment deploy) -> {
-                    try {
-                        V1DeleteOptions v1DeleteOptions = new V1DeleteOptions();
-                        v1DeleteOptions.setGracePeriodSeconds(gracePeriod);
-                        v1DeleteOptions.setOrphanDependents(Boolean.TRUE);
-                        v1DeleteOptions.setPropagationPolicy("Background");
-                        extensionV1Api.deleteNamespacedDeployment(
-                                deploymentName, finalNamespace, v1DeleteOptions, null, null, 30, Boolean.TRUE, "Background");
-                    } catch (ApiException ex) {
-                        LOGGER.warn("Delete operation failed for :" + deploymentName, ex);
-                    }
-                });
+        boolean deploymentExists = extensionsV1beta1DeploymentItems.stream()
+                .anyMatch(item -> item.getMetadata().getName().equals(deploymentName));
+        if (!deploymentExists) {
+            throw new IllegalArgumentException("Deployment not found: " + deploymentName);
+        }
+
+        V1DeleteOptions options = new V1DeleteOptions();
+        options.setGracePeriodSeconds(30L);
+        options.setOrphanDependents(Boolean.TRUE);
+        options.setPropagationPolicy("Background");
+        extensionV1Api.deleteNamespacedDeployment(
+                deploymentName, namespace, options, null, null, 30, Boolean.TRUE, "Background");
 
         return "API Request was successful";
     }
 
     @ThingworxServiceDefinition(
             name = "createDeployment",
-            description = "Create a deployment using the apps V1 API"
+            description = "Create a deployment using the apps/v1beta1 API"
     )
     @ThingworxServiceResult(
             name = "result",
@@ -376,20 +345,11 @@ public class KubeThing extends Thing {
             filePath = "/data/deploy.yml";
         }
 
-        try {
-            //read the YAML deployment file send a create request passing it in
-            Resource deployYml = new FileSystemResource(filePath);
-            byte[] bdata = FileCopyUtils.copyToByteArray(deployYml.getInputStream());
-            String data = new String(bdata, StandardCharsets.UTF_8);
-            AppsV1beta1Deployment myDeployment = (AppsV1beta1Deployment) Yaml.load(data);
-
-            appsV1beta1Api.createNamespacedDeployment(namespace, myDeployment, null, null, null);
-
-
-
-        } catch (Exception ex) {
-            LOGGER.warn("Request failed for Resource create or replace task:" + deploymentName, ex);
-        }
+        Resource deployYml = new FileSystemResource(filePath);
+        byte[] yamlBytes = FileCopyUtils.copyToByteArray(deployYml.getInputStream());
+        String yaml = new String(yamlBytes, StandardCharsets.UTF_8);
+        AppsV1beta1Deployment deployment = (AppsV1beta1Deployment) Yaml.load(yaml);
+        appsV1beta1Api.createNamespacedDeployment(namespace, deployment, null, null, null);
 
         return "API Request was successful";
     }
@@ -434,7 +394,7 @@ public class KubeThing extends Thing {
             extendedClient.resourceList(result).inNamespace(namespace).createOrReplace();
 
         } catch (Exception ex) {
-            LOGGER.warn("Request failed for Resource create or replace task:" + resourceName, ex);
+            _logger.warn("Request failed for Resource create or replace task:" + resourceName, ex);
         }
 
         return "API Request was successful";
