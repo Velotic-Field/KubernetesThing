@@ -10,7 +10,16 @@ import groovyx.net.http.HTTPBuilder
 import static groovyx.net.http.Method.*
 
 group 'com.thingworx.things'
-version '6.0-SNAPSHOT'
+
+def metadataVersion = new XmlSlurper().parse(file('configfiles/metadata.xml'))
+        .ExtensionPackages.ExtensionPackage.@packageVersion.text()
+def bumpPackageVersion = project.findProperty('incrementVersionNumber')?.toString()?.toBoolean() ?: false
+if (bumpPackageVersion) {
+    def components = metadataVersion.tokenize('.')
+    components[-1] = (components[-1].toInteger() + 1).toString()
+    metadataVersion = components.join('.')
+}
+version = metadataVersion
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'java'
@@ -36,7 +45,7 @@ tasks.withType(JavaCompile) {
 
 // set the properties accordingly
 project.ext {
-    incrementVersionNumber = project.findProperty('incrementVersionNumber')?.toString()?.toBoolean() ?: false
+    incrementVersionNumber = bumpPackageVersion
     extensionJar = "Kube_Extensions.jar"
     baseDir = projectDir
     common = 'common'
@@ -109,6 +118,9 @@ dependencies {
 
 jar {
     archiveName = project.ext.extensionJar
+    from(files('LICENSE', 'licenses/legacy-notices.txt')) {
+        into 'META-INF'
+    }
     manifest {
         attributes(["Built-By"  : project.ext.packageVendor,
                     "Build-Date": new Date().format("yyyy-MM-dd HH:mm:ss")])
@@ -228,19 +240,8 @@ def increaseVersionNumber() {
     def parser = new XmlParser(false, true)
     def xml = parser.parse(file)
 
-    def currentVersion = xml.ExtensionPackages.ExtensionPackage.@packageVersion[0]
-
-    def versionComponents = currentVersion.split('\\.')
-
-    def minorVersion = ++Integer.parseInt(versionComponents[versionComponents.length - 1])
-
-    versionComponents[versionComponents.length - 1] = String.valueOf(minorVersion)
-
-    xml.ExtensionPackages.ExtensionPackage.@packageVersion = String.join('.', versionComponents)
-    //  xml.ExtensionPackages.ExtensionPackage.get(0).attributes().put('packageVersion', String.join(',', versionComponents));
-
-    println 'Updated to version ' + String.join('.', versionComponents)
-    println xml.ExtensionPackages.ExtensionPackage.@packageVersion[0]
+    xml.ExtensionPackages.ExtensionPackage.@packageVersion = project.version.toString()
+    println 'Updated to version ' + project.version
 
     PrintWriter pw = new PrintWriter(new File(file), 'UTF-8')
     pw.write(XmlUtil.serialize(xml))

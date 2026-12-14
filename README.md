@@ -2,11 +2,11 @@
 
 KubernetesThing is a ThingWorx proof of concept for listing Kubernetes pods and services, reading pod logs, and managing deployments through the Kubernetes API.
 
-[Download Kube.zip](https://github.com/Velotic-Field/KubernetesThing/releases/download/v1.0.263/Kube.zip) from the [v1.0.263 pre-release](https://github.com/Velotic-Field/KubernetesThing/releases/tag/v1.0.263).
+[Download Kube.zip](https://github.com/Velotic-Field/KubernetesThing/releases/download/v1.0.264/Kube.zip) from the [v1.0.264 release](https://github.com/Velotic-Field/KubernetesThing/releases/tag/v1.0.264).
 
 ## Compatibility
 
-The pre-release declares ThingWorx 8.0.0 as its minimum platform version and bundles Kubernetes Java client 4.0.0. Deployment creation uses `apps/v1beta1`, and scaling and deletion use `extensions/v1beta1`. Kubernetes 1.16 removed those Deployment APIs. [Kubernetes API migration guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-16)
+The release declares ThingWorx 8.0.0 as its minimum platform version and bundles Kubernetes Java client 4.0.0. Deployment creation uses `apps/v1beta1`, and scaling and deletion use `extensions/v1beta1`. Kubernetes 1.16 removed those Deployment APIs. [Kubernetes API migration guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#v1-16)
 
 ## Install and connect
 
@@ -17,7 +17,7 @@ The pre-release declares ThingWorx 8.0.0 as its minimum platform version and bun
 kubectl proxy --address=127.0.0.1 --port=8001
 ```
 
-The pre-release uses the loopback address in its source. Its `ConnectionInfo` fields do not change the endpoint, credentials, or TLS settings. Keep the proxy bound to loopback and use this sample in an isolated test environment.
+The extension uses the loopback address in its source. Its `ConnectionInfo` fields do not change the endpoint, credentials, or TLS settings. Keep the proxy bound to loopback and use this sample in an isolated test environment.
 
 ## Services
 
@@ -30,7 +30,7 @@ The pre-release uses the loopback address in its source. Its `ConnectionInfo` fi
 | `scaleDeployment` | Changes the replica count of an existing Deployment through the legacy API. |
 | `deleteExtensionDeployment` | Sends a request to delete an existing Deployment through the legacy API. |
 
-A blank namespace uses `default`. Start with a read-only service such as `listPods`. In the published pre-release, a deployment service can return a success message even if Kubernetes rejects the request or the Deployment is missing. Verify the resulting state in Kubernetes.
+A blank namespace uses `default`. Start with a read-only service such as `listPods`. Deployment services report missing targets and rejected requests as errors.
 
 ## Build from source
 
